@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Para Ti</title>
+  <style>
+    :root {
+      --pink: #ff6fae;
+      --rose: #ffb1d1;
+      --gold: #ffd97d;
+      --cream: #fff7f0;
+      --pearl: #fffaf4;
+      --deep: #1b0a24;
+      --wine: #4a1337;
+      --violet: #35124f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at top, rgba(255, 217, 125, 0.2), transparent 26%),
+        radial-gradient(circle at left, rgba(255, 111, 174, 0.2), transparent 25%),
+        radial-gradient(circle at right, rgba(209, 148, 255, 0.18), transparent 28%),
+        radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 40%),
+        linear-gradient(160deg, var(--deep), var(--violet) 45%, var(--wine));
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      filter: blur(24px);
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    body::before {
+      top: -100px;
+      left: -110px;
+      background: rgba(255, 111, 174, 0.28);
+    }
+
+    body::after {
+      right: -120px;
+      bottom: -140px;
+      background: rgba(255, 217, 125, 0.18);
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.92) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,220,235,0.85) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,240,180,0.75) 1px, transparent 1.5px);
+      background-size: 160px 160px, 240px 240px, 320px 320px;
+      background-position: 0 0, 60px 20px, 100px 120px;
+      opacity: 0.7;
+      animation: starsMove 24s linear infinite;
+    }
+
+    @keyframes starsMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(28px); }
+    }
+
+    .sparkles span,
+    .hearts span {
+      position: fixed;
+      pointer-events: none;
+      animation: floaty 9s linear infinite;
+      opacity: 0.5;
+    }
+
+    .petals span {
+      position: fixed;
+      pointer-events: none;
+      animation: floaty 11s linear infinite;
+      opacity: 0.42;
+      color: rgba(255, 214, 232, 0.88);
+      font-size: clamp(14px, 1.5vw, 22px);
+    }
+
+    .sparkles span {
+      color: rgba(255, 230, 150, 0.9);
+      font-size: clamp(14px, 1.4vw, 22px);
+    }
+
+    .hearts span {
+      color: rgba(255, 160, 205, 0.8);
+      font-size: clamp(16px, 1.6vw, 24px);
+    }
+
+    @keyframes floaty {
+      0% { transform: translateY(0px) scale(0.95); }
+      50% { transform: translateY(-16px) scale(1.06); }
+      100% { transform: translateY(0px) scale(0.95); }
+    }
+
+    .layout {
+      position: relative;
+      inset: auto;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      position: relative;
+      width: min(94vw, 980px);
+      max-height: none;
+      overflow: visible;
+      padding: 38px 34px 36px;
+      border-radius: 38px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.24);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.15), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 217, 125, 0.1), transparent 24%);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 241, 226, 0.14);
+      pointer-events: none;
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.03);
+    }
+
+    .ribbon {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, rgba(255, 111, 174, 0.95), rgba(255, 217, 125, 0.95));
+      color: var(--pearl);
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      box-shadow: 0 0 22px rgba(255, 149, 196, 0.36), 0 10px 26px rgba(0,0,0,0.16);
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 18px;
+      font-size: clamp(2.4rem, 5vw, 5rem);
+      line-height: 1.01;
+      text-align: center;
+      color: #fff5df;
+      text-shadow: 0 0 24px rgba(255, 217, 125, 0.22), 0 8px 30px rgba(0,0,0,0.24);
+      letter-spacing: 0.01em;
+      text-wrap: balance;
+    }
+
+    .intro {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      font-size: clamp(1.05rem, 2.1vw, 1.25rem);
+      line-height: 1.85;
+      text-align: center;
+      color: rgba(255,247,240,0.92);
+    }
+
+    .poem-box {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 30px 28px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(24, 9, 35, 0.58), rgba(39, 17, 54, 0.42));
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: inset 0 0 34px rgba(255,255,255,0.04), 0 16px 34px rgba(0,0,0,0.18);
+    }
+
+    .poem-box::before {
+      content: "❦  ✨  ❦";
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 217, 125, 0.8);
+      font-size: 1.3rem;
+      letter-spacing: 0.3em;
+    }
+
+    .poem {
+      margin: 0;
+      white-space: pre-line;
+      text-align: center;
+      font-size: clamp(1.05rem, 2.2vw, 1.34rem);
+      line-height: 1.78;
+      color: rgba(255, 247, 240, 0.95);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+
+    .footer-note {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 28px auto 0;
+      text-align: center;
+      font-size: clamp(1rem, 2.1vw, 1.15rem);
+      line-height: 1.8;
+      color: rgba(255, 241, 233, 0.9);
+    }
+
+    .footer-note strong {
+      color: #ffe8a8;
+    }
+
+    .actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .next-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 18px 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5ba5, #ffcc69);
+      color: #fff;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      box-shadow: 0 18px 34px rgba(0,0,0,0.25), 0 0 24px rgba(255, 136, 190, 0.22), inset 0 1px 0 rgba(255,255,255,0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.32), 0 0 28px rgba(255, 180, 100, 0.26);
+      filter: saturate(1.08);
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        min-height: 100dvh;
+        padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        max-height: none;
+        width: 100%;
+        padding: 24px 14px 22px;
+        border-radius: 26px;
+      }
+
+      .card::after {
+        inset: 10px;
+        border-radius: 20px;
+      }
+
+      .ribbon {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        padding: 8px 14px;
+      }
+
+      h1 {
+        margin-bottom: 14px;
+        font-size: clamp(2rem, 9vw, 3.1rem);
+      }
+
+      .intro {
+        margin-bottom: 20px;
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      .poem-box {
+        padding: 22px 12px 18px;
+        border-radius: 22px;
+      }
+
+      .poem-box::before {
+        top: 10px;
+        font-size: 1.05rem;
+      }
+
+      .poem {
+        font-size: 1rem;
+        line-height: 1.68;
+      }
+
+      .footer-note {
+        margin-top: 22px;
+        font-size: 0.98rem;
+        line-height: 1.62;
+      }
+
+      .next-btn {
+        width: 100%;
+        padding: 16px 20px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .sparkles span,
+      .hearts span,
+      .petals span {
+        opacity: 0.32;
+      }
+
+      .card {
+        padding: 20px 12px 18px;
+      }
+
+      .poem {
+        font-size: 0.97rem;
+      }
+    }
+
+    @media (max-height: 740px) and (orientation: landscape) {
+      .layout {
+        min-height: 100dvh;
+        padding: 12px;
+      }
+
+      .card {
+        max-height: none;
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="sparkles" aria-hidden="true">
+    <span style="top: 8%; left: 10%;">✨</span>
+    <span style="top: 18%; left: 86%;">✨</span>
+    <span style="top: 72%; left: 8%;">✨</span>
+    <span style="top: 80%; left: 88%;">✨</span>
+    <span style="top: 38%; left: 90%;">✦</span>
+    <span style="top: 30%; left: 7%;">✦</span>
+  </div>
+
+  <div class="hearts" aria-hidden="true">
+    <span style="top: 14%; left: 18%;">💗</span>
+    <span style="top: 24%; left: 78%;">💖</span>
+    <span style="top: 66%; left: 14%;">💕</span>
+    <span style="top: 76%; left: 76%;">💘</span>
+    <span style="top: 52%; left: 6%;">💞</span>
+    <span style="top: 12%; left: 92%;">💓</span>
+  </div>
+
+  <div class="petals" aria-hidden="true">
+    <span style="top: 10%; left: 28%;">🌸</span>
+    <span style="top: 33%; left: 82%;">🌷</span>
+    <span style="top: 62%; left: 86%;">🪷</span>
+    <span style="top: 72%; left: 22%;">🌺</span>
+  </div>
+
+  <main class="layout">
+    <section class="card">
+      <div class="ribbon">UNA CARTA NACIDA DEL CORAZÓN</div>
+      <h1>Antes De Hacerte Una Pregunta, Déjame Hablarte Bonito</h1>
+      <p class="intro">
+        Hay sentimientos que no caben en una sola mirada, y hay personas tan especiales
+        que merecen palabras bonitas, sinceras y hechas con cuidado. Tú eres una de esas personas 💖✨.
+      </p>
+
+      <div class="poem-box">
+        <p class="poem">No sé en qué momento comenzaste a volverte tan importante para mí 💖,
+pero desde hace tiempo tu nombre tiene algo distinto,
+algo que me sonríe por dentro ✨ y se queda conmigo incluso cuando el día termina 🌙.
+Tienes una forma muy linda de existir en mi pensamiento,
+porque apareces y todo se siente más suave, más bonito,
+más cercano a eso que uno quisiera cuidar con ternura 🌷.
+Hay personas que pasan y hay personas que dejan huella,
+pero tú no solo dejaste una huella:
+dejaste calma, dejaste ilusión 💫,
+dejaste esa sensación de querer quedarme un ratito más contigo
+en cada conversación, en cada recuerdo, en cada sonrisa.
+Me gusta tu esencia, tu manera de hacer especial lo pequeño,
+la forma en que tu presencia puede convertir un instante simple
+en un recuerdo que se guarda con cariño 💌.
+Si pudiera explicarte todo lo que provocas,
+tal vez tendría que pedirle ayuda a la luna 🌙,
+a las estrellas ✨, a los atardeceres 🌅 y hasta al cielo completo,
+porque se me quedan cortas las palabras
+cuando quiero hablar de lo mucho que me encantas.
+Y entre tantos pensamientos bonitos,
+tantas ganas sinceras y tantas sonrisas que me nacen al imaginarte 🥰,
+hay una pregunta que mi corazón quiere hacerte
+de la forma más especial que pueda 💞.</p>
+      </div>
+
+      <p class="footer-note">
+        <strong>Lo que sigue no es cualquier pregunta 💘.</strong> Es una que lleva nervios, ilusión,
+        cariño verdadero, maripositas en el pecho 🦋, ojitos brillando ✨ y muchísimas ganas de vivir algo bonito contigo.
+      </p>
+
+      <div class="actions">
+        <a class="next-btn" href="propuesta.html">Abrir la siguiente página 💌</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
