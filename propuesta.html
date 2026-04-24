@@ -157,7 +157,7 @@
 
     .mini-title::before,
     .mini-title::after {
-      content: " âœ¨ ";
+      content: " ✨ ";
     }
 
     h1 {
@@ -190,7 +190,7 @@
 
     .question-highlight::before,
     .question-highlight::after {
-      content: " âœ¨ ";
+      content: " ✨ ";
     }
 
     .subhint {
@@ -416,49 +416,49 @@
   <div class="bg"></div>
   <div class="fall-layer" id="fallLayer"></div>
   <div class="floating-icons" aria-hidden="true">
-    <span style="top: 9%; left: 10%; font-size: 20px;">ðŸ’–</span>
-    <span style="top: 14%; left: 86%; font-size: 18px;">âœ¨</span>
-    <span style="top: 28%; left: 7%; font-size: 18px;">ðŸŒ·</span>
-    <span style="top: 60%; left: 90%; font-size: 20px;">ðŸ’˜</span>
-    <span style="top: 74%; left: 12%; font-size: 19px;">ðŸ’ž</span>
-    <span style="top: 82%; left: 80%; font-size: 18px;">ðŸŽ€</span>
+    <span style="top: 9%; left: 10%; font-size: 20px;">💖</span>
+    <span style="top: 14%; left: 86%; font-size: 18px;">✨</span>
+    <span style="top: 28%; left: 7%; font-size: 18px;">🌷</span>
+    <span style="top: 60%; left: 90%; font-size: 20px;">💘</span>
+    <span style="top: 74%; left: 12%; font-size: 19px;">💞</span>
+    <span style="top: 82%; left: 80%; font-size: 18px;">🎀</span>
   </div>
 
   <section class="screen active" id="proposalScreen">
     <div class="card">
       <div class="mini-title">LA PREGUNTA MAS BONITA</div>
-      <h1>Quieres ser mi novia? ðŸ’–</h1>
+      <h1>Quieres ser mi novia? 💖</h1>
       <p class="lead">
         No quiero que esto sea una pregunta cualquiera. Quiero que sea el inicio de algo lindo,
         sincero y especial. Me gustas muchisimo, me haces ilusion y me encantaria que esta historia
-        tan bonita pudiera empezar contigo ðŸ’—.
-        <span class="question-highlight">Me regalarias un si que haga sonreir a mi corazon? ðŸ’˜âœ¨</span>
+        tan bonita pudiera empezar contigo 💗.
+        <span class="question-highlight">Me regalarias un si que haga sonreir a mi corazon? 💘✨</span>
       </p>
 
       <div class="buttons">
-        <button class="btn-yes" id="yesBtn">Si, quiero ðŸ’˜</button>
-        <button class="btn-no" id="noBtn">No ðŸ™ˆ</button>
+        <button class="btn-yes" id="yesBtn">Si, quiero 💘</button>
+        <button class="btn-no" id="noBtn">No 🙈</button>
       </div>
 
       <div class="message" id="messageBox"></div>
-      <p class="subhint">Si dices muchas veces que no ðŸ™ˆ, la pagina te volvera a preguntar con mas insistencia, mas ternura y un poquito mas de amor ðŸ’ž.</p>
+      <p class="subhint">Si dices muchas veces que no 🙈, la pagina te volvera a preguntar con mas insistencia, mas ternura y un poquito mas de amor 💞.</p>
     </div>
   </section>
 
   <section class="screen" id="sureScreen">
     <div class="card">
       <div class="mini-title">ULTIMA PREGUNTA</div>
-      <h1>Por que? Estas segura? ðŸ’­</h1>
+      <h1>Por que? Estas segura? 💭</h1>
       <p class="lead">
         Ya presionaste el no 9 veces, asi que aqui estoy preguntandotelo una vez mas.
-        Si todavia hay una pequena duda, todavia hay esperanza para este corazoncito ðŸ’—âœ¨.
+        Si todavia hay una pequena duda, todavia hay esperanza para este corazoncito 💗✨.
       </p>
       <div class="buttons">
         <button class="btn-sure-yes" id="sureYesBtn">Si, estoy segura</button>
         <button class="btn-sure-no" id="sureNoBtn">No, mejor regreso</button>
       </div>
       <div class="message" id="sureMessageBox"></div>
-      <p class="subhint">En esta parte, si sigues diciendo que si estas segura ðŸ’­, el otro boton crecera poco a poco para invitarte a volver con ternura ðŸŒ·.</p>
+      <p class="subhint">En esta parte, si sigues diciendo que si estas segura 💭, el otro boton crecera poco a poco para invitarte a volver con ternura 🌷.</p>
     </div>
   </section>
 
@@ -467,7 +467,7 @@
       <h1>Gracias por responder con sinceridad</h1>
       <p class="lead">
         Aunque me duela, siempre te deseare cosas bonitas. Hay respuestas que pesan,
-        pero tambien ensenan a seguir con carino, respeto y mucha calma ðŸ–¤âœ¨.
+        pero tambien ensenan a seguir con carino, respeto y mucha calma 🖤✨.
       </p>
       <div class="buttons">
         <a href="index.html" style="text-decoration:none;">
@@ -543,7 +543,7 @@
       }
 
       function launchCascade(total) {
-        const icons = ["ðŸ’–", "ðŸ’˜", "ðŸ’—", "ðŸ’•", "ðŸ’ž", "ðŸ’", "ðŸŽˆ", "ðŸŽˆ", "ðŸŽˆ"];
+        const icons = ["💖", "💘", "💗", "💕", "💞", "💝", "🎈", "🎈", "🎈"];
         for (let i = 0; i < total; i++) {
           const item = document.createElement("span");
           item.className = "float";
@@ -568,10 +568,10 @@
         setTimeout(function () {
           launchCascade(30);
         }, 1900);
-        showMessage("Tu si hizo este momento todavia mas hermoso. Deja que la lluvia termine y enseguida entras a tu galaxia ðŸ’–");
+        showMessage("Tu si hizo este momento todavia mas hermoso. Deja que la lluvia termine y enseguida entras a tu galaxia 💖");
         sendDecisionEmail(
           "Si quiso ser tu novia",
-          "Ella dijo que si quiso ser tu novia ðŸ’–. Fue una respuesta super bonita, llena de ternura, ilusion y maripositas en el pecho. Ojala este sea el comienzo de una historia muy linda, con abrazos largos, sonrisas sinceras y momentos inolvidables âœ¨.",
+          "Ella dijo que si quiso ser tu novia 💖. Fue una respuesta super bonita, llena de ternura, ilusion y maripositas en el pecho. Ojala este sea el comienzo de una historia muy linda, con abrazos largos, sonrisas sinceras y momentos inolvidables ✨.",
           "si"
         ).catch(function () {
           showMessage("Respondio que si. La pagina seguira a la galaxia, pero revisa si ya activaste el formulario del correo para que tambien te llegue el aviso.");
@@ -585,7 +585,7 @@
         noCount += 1;
         yesScale = Math.min(yesScale + 0.14, 2.5);
         yesBtn.style.transform = "scale(" + yesScale.toFixed(2) + ")";
-        showMessage("El boton de si sigue creciendo poquito a poco, porque mi corazon todavia tiene esperanza ðŸ’ž");
+        showMessage("El boton de si sigue creciendo poquito a poco, porque mi corazon todavia tiene esperanza 💞");
 
         if (noCount >= 9) {
           showScreen(sureScreen);
@@ -595,19 +595,19 @@
 
       sureNoBtn.addEventListener("click", function () {
         showScreen(proposalScreen);
-        showMessage("Entonces vuelvo a preguntartelo con carino y con esperanza ðŸ’—");
+        showMessage("Entonces vuelvo a preguntartelo con carino y con esperanza 💗");
       });
 
       sureYesBtn.addEventListener("click", function () {
         sureYesCount += 1;
         sureNoScale = Math.min(sureNoScale + 0.22, 2.8);
         sureNoBtn.style.transform = "scale(" + sureNoScale.toFixed(2) + ")";
-        showSureMessage("Si sigues diciendo que estas segura, el otro boton seguira creciendo para invitarte a regresar ðŸ’­");
+        showSureMessage("Si sigues diciendo que estas segura, el otro boton seguira creciendo para invitarte a regresar 💭");
 
         if (sureYesCount >= 3) {
           sendDecisionEmail(
             "No quiso ser tu novia",
-            "La respuesta final fue no. Ella mantuvo su decision despues de la pregunta final. Primero dijo que no varias veces y luego confirmo que estaba segura ðŸ’­. Duele un poquito, pero aun asi siempre quedara el carino y la sinceridad de haberlo intentado ðŸ–¤.",
+            "La respuesta final fue no. Ella mantuvo su decision despues de la pregunta final. Primero dijo que no varias veces y luego confirmo que estaba segura 💭. Duele un poquito, pero aun asi siempre quedara el carino y la sinceridad de haberlo intentado 🖤.",
             "no"
           ).catch(function () {
             showSureMessage("La respuesta final fue no. Si no te llega el correo, probablemente falta activar el formulario una primera vez.");
