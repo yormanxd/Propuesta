@@ -1,0 +1,625 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quieres ser mi novia</title>
+  <style>
+    :root {
+      --pink: #ff5ea8;
+      --rose: #ff9ac8;
+      --gold: #ffd367;
+      --cream: #fff8ef;
+      --pearl: #fff9f3;
+      --mint: #8df0b8;
+      --violet: #321047;
+      --deep: #14071e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at top, rgba(255, 211, 103, 0.2), transparent 30%),
+        radial-gradient(circle at 15% 20%, rgba(255, 94, 168, 0.22), transparent 26%),
+        radial-gradient(circle at 85% 18%, rgba(209, 165, 255, 0.18), transparent 28%),
+        radial-gradient(circle at center, rgba(255,255,255,0.04), transparent 42%),
+        linear-gradient(160deg, var(--deep), var(--violet) 46%, #5d1739);
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(255,220,235,0.8) 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(255,240,180,0.7) 1px, transparent 1.7px);
+      background-size: 180px 180px, 260px 260px, 320px 320px;
+      background-position: 0 0, 40px 60px, 120px 100px;
+      opacity: 0.45;
+      animation: drift 20s linear infinite;
+    }
+
+    .floating-icons span {
+      position: fixed;
+      pointer-events: none;
+      animation: driftSoft 10s ease-in-out infinite;
+      opacity: 0.5;
+      z-index: 5;
+    }
+
+    @keyframes driftSoft {
+      0% { transform: translateY(0px) scale(0.96); }
+      50% { transform: translateY(-14px) scale(1.05); }
+      100% { transform: translateY(0px) scale(0.96); }
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(24px); }
+    }
+
+    .fall-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .screen {
+      position: relative;
+      inset: auto;
+      min-height: 100dvh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .card {
+      position: relative;
+      width: min(94vw, 920px);
+      max-height: none;
+      overflow: visible;
+      padding: 38px 34px;
+      border-radius: 38px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.23);
+      box-shadow: 0 28px 76px rgba(0,0,0,0.36), inset 0 1px 0 rgba(255,255,255,0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align: center;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.14), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255,211,103,0.09), transparent 28%);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 242, 229, 0.14);
+      pointer-events: none;
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.03);
+    }
+
+    .card::selection,
+    .card *::selection {
+      background: rgba(255, 170, 210, 0.28);
+      color: #fffdf7;
+    }
+
+    .mini-title,
+    h1,
+    .lead,
+    .buttons,
+    .message,
+    .subhint {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mini-title {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,94,168,0.95), rgba(255,211,103,0.95));
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--pearl);
+      box-shadow: 0 0 18px rgba(255, 124, 184, 0.28), 0 10px 24px rgba(0,0,0,0.14);
+    }
+
+    .mini-title::before,
+    .mini-title::after {
+      content: " ✨ ";
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.5rem, 6vw, 5.2rem);
+      line-height: 1.03;
+      color: #fff2fb;
+      text-shadow: 0 0 24px rgba(255, 120, 190, 0.24), 0 8px 28px rgba(0,0,0,0.22);
+      letter-spacing: 0.01em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 740px;
+      margin: 0 auto 20px;
+      font-size: clamp(1.08rem, 2.5vw, 1.3rem);
+      line-height: 1.8;
+      color: rgba(255, 246, 238, 0.95);
+    }
+
+    .question-highlight {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.10);
+      color: #fff8d3;
+      box-shadow: 0 0 20px rgba(255, 211, 103, 0.18), inset 0 1px 0 rgba(255,255,255,0.18);
+    }
+
+    .question-highlight::before,
+    .question-highlight::after {
+      content: " ✨ ";
+    }
+
+    .subhint {
+      max-width: 670px;
+      margin: 16px auto 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255, 243, 233, 0.84);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 16px 30px;
+      min-width: 172px;
+      color: #fff;
+      font-size: clamp(1rem, 2.4vw, 1.16rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 16px 28px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.26);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: saturate(1.06);
+    }
+
+    .btn-yes,
+    .btn-return {
+      background: linear-gradient(135deg, #ff5aa6, #ffcc6b);
+    }
+
+    .btn-no,
+    .btn-sure-yes {
+      background: linear-gradient(135deg, #8f52ff, #db7dff);
+    }
+
+    .btn-sure-no {
+      background: linear-gradient(135deg, #48d8c4, var(--mint));
+      color: #0f201a;
+    }
+
+    .message {
+      margin: 18px auto 0;
+      max-width: 650px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(16, 8, 24, 0.45);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      line-height: 1.65;
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.03);
+      display: none;
+    }
+
+    .message.show {
+      animation: fadeLift 0.35s ease;
+    }
+
+    @keyframes fadeLift {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .black-screen {
+      background: #000;
+    }
+
+    .black-screen .card {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: none;
+    }
+
+    .black-screen h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: #f4f4f4;
+      text-shadow: 0 0 16px rgba(255,255,255,0.08);
+    }
+
+    .black-screen .lead {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .float {
+      position: fixed;
+      top: -15vh;
+      pointer-events: none;
+      user-select: none;
+      animation: fall linear forwards;
+      z-index: 80;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.24));
+    }
+
+    @keyframes fall {
+      from {
+        transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.95);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      to {
+        transform: translate3d(var(--drift, 0px), 115vh, 0) rotate(540deg) scale(1.28);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .screen {
+        min-height: 100dvh;
+        padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        max-height: none;
+        width: 100%;
+        padding: 24px 14px;
+        border-radius: 26px;
+      }
+
+      .card::after {
+        inset: 10px;
+        border-radius: 20px;
+      }
+
+      .mini-title {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        padding: 8px 14px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 9vw, 3.2rem);
+        margin-bottom: 12px;
+      }
+
+      .lead {
+        font-size: 1rem;
+        line-height: 1.64;
+      }
+
+      .question-highlight {
+        margin-top: 10px;
+        padding: 9px 12px;
+      }
+
+      .subhint {
+        font-size: 0.96rem;
+        line-height: 1.58;
+      }
+
+      .message {
+        padding: 14px;
+        font-size: 0.98rem;
+      }
+
+      .buttons {
+        gap: 12px;
+      }
+
+      button {
+        width: 100%;
+        min-width: unset;
+        padding: 15px 18px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 20px 12px;
+      }
+
+      .floating-icons span {
+        opacity: 0.34;
+      }
+
+      .lead,
+      .subhint,
+      .message {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-height: 740px) and (orientation: landscape) {
+      .screen {
+        min-height: 100dvh;
+        padding: 12px;
+      }
+
+      .card {
+        max-height: none;
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="fall-layer" id="fallLayer"></div>
+  <div class="floating-icons" aria-hidden="true">
+    <span style="top: 9%; left: 10%; font-size: 20px;">💖</span>
+    <span style="top: 14%; left: 86%; font-size: 18px;">✨</span>
+    <span style="top: 28%; left: 7%; font-size: 18px;">🌷</span>
+    <span style="top: 60%; left: 90%; font-size: 20px;">💘</span>
+    <span style="top: 74%; left: 12%; font-size: 19px;">💞</span>
+    <span style="top: 82%; left: 80%; font-size: 18px;">🎀</span>
+  </div>
+
+  <section class="screen active" id="proposalScreen">
+    <div class="card">
+      <div class="mini-title">LA PREGUNTA MAS BONITA</div>
+      <h1>Quieres ser mi novia? 💖</h1>
+      <p class="lead">
+        No quiero que esto sea una pregunta cualquiera. Quiero que sea el inicio de algo lindo,
+        sincero y especial. Me gustas muchisimo, me haces ilusion y me encantaria que esta historia
+        tan bonita pudiera empezar contigo 💗.
+        <span class="question-highlight">Me regalarias un si que haga sonreir a mi corazon? 💘✨</span>
+      </p>
+
+      <div class="buttons">
+        <button class="btn-yes" id="yesBtn">Si, quiero 💘</button>
+        <button class="btn-no" id="noBtn">No 🙈</button>
+      </div>
+
+      <div class="message" id="messageBox"></div>
+      <p class="subhint">Si dices muchas veces que no 🙈, la pagina te volvera a preguntar con mas insistencia, mas ternura y un poquito mas de amor 💞.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="sureScreen">
+    <div class="card">
+      <div class="mini-title">ULTIMA PREGUNTA</div>
+      <h1>Por que? Estas segura? 💭</h1>
+      <p class="lead">
+        Ya presionaste el no 9 veces, asi que aqui estoy preguntandotelo una vez mas.
+        Si todavia hay una pequena duda, todavia hay esperanza para este corazoncito 💗✨.
+      </p>
+      <div class="buttons">
+        <button class="btn-sure-yes" id="sureYesBtn">Si, estoy segura</button>
+        <button class="btn-sure-no" id="sureNoBtn">No, mejor regreso</button>
+      </div>
+      <div class="message" id="sureMessageBox"></div>
+      <p class="subhint">En esta parte, si sigues diciendo que si estas segura 💭, el otro boton crecera poco a poco para invitarte a volver con ternura 🌷.</p>
+    </div>
+  </section>
+
+  <section class="screen black-screen" id="blackScreen">
+    <div class="card">
+      <h1>Gracias por responder con sinceridad</h1>
+      <p class="lead">
+        Aunque me duela, siempre te deseare cosas bonitas. Hay respuestas que pesan,
+        pero tambien ensenan a seguir con carino, respeto y mucha calma 🖤✨.
+      </p>
+      <div class="buttons">
+        <a href="index.html" style="text-decoration:none;">
+          <button class="btn-return" type="button">Volver al inicio</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const galaxyUrl = "Galaxia para ti.html";
+      const notificationEmail = "yormanyflor21@gmail.com";
+      const formEndpoint = "https://formsubmit.co/ajax/" + notificationEmail;
+      const proposalScreen = document.getElementById("proposalScreen");
+      const sureScreen = document.getElementById("sureScreen");
+      const blackScreen = document.getElementById("blackScreen");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const sureYesBtn = document.getElementById("sureYesBtn");
+      const sureNoBtn = document.getElementById("sureNoBtn");
+      const messageBox = document.getElementById("messageBox");
+      const sureMessageBox = document.getElementById("sureMessageBox");
+      const fallLayer = document.getElementById("fallLayer");
+
+      let noCount = 0;
+      let yesScale = 1;
+      let sureYesCount = 0;
+      let sureNoScale = 1;
+
+      function showScreen(screen) {
+        proposalScreen.classList.remove("active");
+        sureScreen.classList.remove("active");
+        blackScreen.classList.remove("active");
+        screen.classList.add("active");
+      }
+
+      function showMessage(text) {
+        messageBox.textContent = text;
+        messageBox.classList.add("show");
+      }
+
+      function showSureMessage(text) {
+        sureMessageBox.textContent = text;
+        sureMessageBox.classList.add("show");
+      }
+
+      async function sendDecisionEmail(subject, message, decision) {
+        const formData = new FormData();
+        formData.append("_subject", subject);
+        formData.append("_template", "table");
+        formData.append("_captcha", "false");
+        formData.append("decision", decision);
+        formData.append("message", message);
+        formData.append("page", window.location.href);
+        formData.append("date", new Date().toLocaleString("es-CO"));
+
+        const response = await fetch(formEndpoint, {
+          method: "POST",
+          headers: {
+            Accept: "application/json"
+          },
+          body: formData
+        });
+
+        if (!response.ok) {
+          throw new Error("No se pudo enviar el correo");
+        }
+
+        return response.json().catch(function () {
+          return { success: true };
+        });
+      }
+
+      function launchCascade(total) {
+        const icons = ["💖", "💘", "💗", "💕", "💞", "💝", "🎈", "🎈", "🎈"];
+        for (let i = 0; i < total; i++) {
+          const item = document.createElement("span");
+          item.className = "float";
+          item.textContent = icons[Math.floor(Math.random() * icons.length)];
+          item.style.left = Math.random() * 100 + "vw";
+          item.style.fontSize = (24 + Math.random() * 38) + "px";
+          item.style.animationDuration = (5.6 + Math.random() * 4) + "s";
+          item.style.animationDelay = (Math.random() * 1.2) + "s";
+          item.style.setProperty("--drift", ((Math.random() * 280) - 140) + "px");
+          fallLayer.appendChild(item);
+          setTimeout(function () {
+            item.remove();
+          }, 12000);
+        }
+      }
+
+      yesBtn.addEventListener("click", function () {
+        launchCascade(75);
+        setTimeout(function () {
+          launchCascade(55);
+        }, 800);
+        setTimeout(function () {
+          launchCascade(30);
+        }, 1900);
+        showMessage("Tu si hizo este momento todavia mas hermoso. Deja que la lluvia termine y enseguida entras a tu galaxia 💖");
+        sendDecisionEmail(
+          "Si quiso ser tu novia",
+          "Ella dijo que si quiso ser tu novia 💖. Fue una respuesta super bonita, llena de ternura, ilusion y maripositas en el pecho. Ojala este sea el comienzo de una historia muy linda, con abrazos largos, sonrisas sinceras y momentos inolvidables ✨.",
+          "si"
+        ).catch(function () {
+          showMessage("Respondio que si. La pagina seguira a la galaxia, pero revisa si ya activaste el formulario del correo para que tambien te llegue el aviso.");
+        });
+        setTimeout(function () {
+          window.location.href = galaxyUrl;
+        }, 7000);
+      });
+
+      noBtn.addEventListener("click", function () {
+        noCount += 1;
+        yesScale = Math.min(yesScale + 0.14, 2.5);
+        yesBtn.style.transform = "scale(" + yesScale.toFixed(2) + ")";
+        showMessage("El boton de si sigue creciendo poquito a poco, porque mi corazon todavia tiene esperanza 💞");
+
+        if (noCount >= 9) {
+          showScreen(sureScreen);
+          showSureMessage("Llegaste a 9 veces diciendo que no... por eso te lo pregunto otra vez con mucha ternura.");
+        }
+      });
+
+      sureNoBtn.addEventListener("click", function () {
+        showScreen(proposalScreen);
+        showMessage("Entonces vuelvo a preguntartelo con carino y con esperanza 💗");
+      });
+
+      sureYesBtn.addEventListener("click", function () {
+        sureYesCount += 1;
+        sureNoScale = Math.min(sureNoScale + 0.22, 2.8);
+        sureNoBtn.style.transform = "scale(" + sureNoScale.toFixed(2) + ")";
+        showSureMessage("Si sigues diciendo que estas segura, el otro boton seguira creciendo para invitarte a regresar 💭");
+
+        if (sureYesCount >= 3) {
+          sendDecisionEmail(
+            "No quiso ser tu novia",
+            "La respuesta final fue no. Ella mantuvo su decision despues de la pregunta final. Primero dijo que no varias veces y luego confirmo que estaba segura 💭. Duele un poquito, pero aun asi siempre quedara el carino y la sinceridad de haberlo intentado 🖤.",
+            "no"
+          ).catch(function () {
+            showSureMessage("La respuesta final fue no. Si no te llega el correo, probablemente falta activar el formulario una primera vez.");
+          });
+          showScreen(blackScreen);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
